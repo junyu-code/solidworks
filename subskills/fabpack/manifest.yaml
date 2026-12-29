@@ -1,0 +1,18 @@
+name: fabpack
+title: FabPack
+status: pilot
+summary: 从总装盘点制造数量，按工艺整理生产包和核对表，复切拓竹 3MF。
+entrypoint: SKILL.md
+scripts:
+  - scripts/sw_source.py
+  - scripts/production.py
+  - scripts/bambu.py
+references:
+  - references/tools.md
+  - references/manufacturing.md
+depends_on:
+  - solidworks-automation
+related:
+  - solidworks-engineering-drawing
+  - autocad-automation
+  - solidworks-threaded-holes

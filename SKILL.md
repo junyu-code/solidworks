@@ -1,6 +1,6 @@
 ---
 name: solidworks-automation
-description: "SolidWorks CAD 自动化技能，优先覆盖经验证的零件、孔槽、装配、工程图、导出和交付复核；所有能力等级以 capabilities.yaml 为准，未验证能力必须走人工复核。"
+description: "SolidWorks CAD 自动化技能，覆盖零件、孔槽、装配、工程图、导出、FabPack 生产包与交付复核。所有能力等级以 capabilities.yaml 为准，未验证能力必须走人工复核。"
 metadata: { "openclaw": { "homepage": "https://github.com/wzyn20051216/solidworks-automation-skill", "os": ["win32"], "requires": { "anyBins": ["python", "py"] } } }
 ---
 
@@ -34,6 +34,8 @@ python SKILL_DIR/scripts/cad_studio.py doctor
 `capabilities.yaml` 是 Skill、MCP、队列和 UI 共用的能力唯一真源。能力等级为 `verified`、`pilot`、`reference_only` 或 `not_implemented`；后两者不得作为无人值守交付。该清单还维护 Python、C# PIA/Add-in、原生 C++、SWBasic、OCCT 和外部求解器的原子操作路由；执行前可用 `python scripts/backend_router.py --list` 查询，规则见 `references/language-backend-routing.md`。
 
 ### 多入口与多后端
+
+用户要求将机械设计转成生产文件、同步生产目录、按工艺组包或复核拓竹 3MF 时，读取 [FabPack](subskills/fabpack/SKILL.md)。按指定范围使用装配盘点、出图、复切和核对表流程。单独编辑模型、导出单一格式或移交原生装配体时，使用下方对应入口。
 
 - CAD Studio 与 Skill/CLI/MCP 是平级入口，共用 Automation Job、NeutralCadDocument、Preview Manifest、Evidence Graph 和能力清单。
 - 检测不到 SolidWorks/AutoCAD 时，只阻断 `SLDPRT/SLDASM/SLDDRW/DWG` 等原生格式；开放格式任务优先路由到 `headless_open_format_writing`。
@@ -131,6 +133,7 @@ with SolidWorksSession(version=2026) as session:
 | Motion Study 运动算例、旋转马达与结果审计 | `scripts/sw_motion.py` | `references/motion-study.md`、`references/complex-mechanical-routing.md` |
 | 工程图出图 | `scripts/sw_drawing.py` | `references/drawing.md` |
 | 文件导出 | `scripts/sw_export.py` | `references/export.md` |
+| 生产包、工艺目录、核对表及 3MF 复切 | `subskills/fabpack/scripts/production.py` | [FabPack](subskills/fabpack/SKILL.md) |
 | 配置族创建/激活、参数修改与自定义属性 | `scripts/sw_document_data.py` | `references/advanced.md` |
 | 装配 BOM CSV 与 Pack and Go | `scripts/sw_delivery.py` | `references/export.md` |
 | OBJ/STL 高还原网格参考导入 | `scripts/sw_import_mesh_reference.py` | `references/mesh-reference-import.md` |

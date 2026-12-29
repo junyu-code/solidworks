@@ -1,0 +1,4 @@
+interface:
+  display_name: "FabPack"
+  short_description: "从 SolidWorks 总装生成或更新机加工、下料、打印文件及核对表"
+  default_prompt: "使用 $fabpack 按当前装配和已有生产目录更新生产文件，并核对工艺、数量及打印参数。"

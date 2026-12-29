@@ -478,6 +478,41 @@ def snapshot_open_documents(sw, *, strict=False):
     return titles
 
 
+def close_work_window(sw, model, before, *, verified=False):
+    """收起本轮单独打开且已复核的零件或子装配页。调用者只传入本轮拥有的临时窗口。"""
+    if not verified or before is None:
+        return False
+    try:
+        title = get_com_member(model, "GetTitle")
+        path = get_com_member(model, "GetPathName")
+        if not title or not path or not os.path.isfile(path):
+            return False
+        if any(old.casefold() == title.casefold() for old in before):
+            return False
+        suffix = Path(path).suffix.lower()
+        if suffix not in {".sldprt", ".sldasm"} or not get_com_member(model, "Visible"):
+            return False
+        # CloseDoc 按标题定位。先排除同名歧义，避免覆盖用户切换到的文档。
+        docs = get_com_member(sw, "GetDocuments") or ()
+        matches = [doc for doc in docs if get_com_member(doc, "GetTitle").casefold() == title.casefold()]
+        if len(matches) != 1 or get_com_member(matches[0], "GetPathName") != path:
+            return False
+        if suffix == ".sldasm" and get_com_member(model, "GetEditTargetComponent") is not None:
+            # 部分版本在编辑总装本身时也返回根组件。只有编辑目标仍为原总装才可收起。
+            target = get_com_member(model, "GetEditTarget")
+            if not target or get_com_member(target, "GetPathName") != path:
+                return False
+        if model.SketchManager.ActiveSketch is not None or get_com_member(model, "GetSaveFlag") is not False:
+            return False
+        sw.CloseDoc(title)
+        # 关闭页面后，父装配仍可在内存中持有组件引用。
+        remaining = sw.GetOpenDocumentByName(path)
+        return remaining is None or not get_com_member(remaining, "Visible")
+    except Exception as error:
+        print(f"临时窗口状态待复核: {error}")
+        return False
+
+
 def document_budget():
     """@brief 读取会话文档预算；默认 8 个顶层文档。"""
     try:

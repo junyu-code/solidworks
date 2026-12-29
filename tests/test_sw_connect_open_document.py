@@ -8,6 +8,55 @@ class FakeModel:
     """@brief 最小文档对象。"""
 
 
+def test_close_work_window_keeps_unsaved_and_user_parts(tmp_path):
+    """窗口清理只处理本轮打开、已核对且没有待保存修改的临时零件。"""
+    from types import SimpleNamespace
+
+    path = tmp_path / "密封圈.sldprt"
+    path.touch()
+    model = SimpleNamespace(GetPathName=str(path), GetTitle=path.name, Visible=True,
+                            SketchManager=SimpleNamespace(ActiveSketch=None), GetSaveFlag=True)
+    closed = []
+
+    def close(title):
+        closed.append(title)
+        model.Visible = False
+
+    sw = SimpleNamespace(GetDocuments=[model], CloseDoc=close, GetOpenDocumentByName=lambda _: model)
+    assert not sw_connect.close_work_window(sw, model, set(), verified=True)
+    model.GetSaveFlag = False
+    assert not sw_connect.close_work_window(sw, model, {path.name.upper()}, verified=True)
+    assert not sw_connect.close_work_window(sw, model, set())
+    model.SketchManager.ActiveSketch = object()
+    assert not sw_connect.close_work_window(sw, model, set(), verified=True)
+    model.SketchManager.ActiveSketch = None
+    sw.GetDocuments.append(model)
+    assert not sw_connect.close_work_window(sw, model, set(), verified=True)
+    sw.GetDocuments.pop()
+    assert sw_connect.close_work_window(sw, model, set(), verified=True)
+    assert closed == [path.name]
+
+
+def test_close_work_window_checks_assembly_edit_target(tmp_path):
+    """总装根组件可收起，在位编辑子件时保留总装。"""
+    from types import SimpleNamespace
+
+    path = tmp_path / "总装.SLDASM"
+    path.touch()
+    model = SimpleNamespace(
+        GetPathName=str(path), GetTitle=path.name, Visible=True, GetSaveFlag=False,
+        SketchManager=SimpleNamespace(ActiveSketch=None), GetEditTargetComponent=object(),
+        GetEditTarget=SimpleNamespace(GetPathName=str(tmp_path / "子件.SLDPRT")),
+    )
+    closed = []
+    sw = SimpleNamespace(GetDocuments=[model], CloseDoc=closed.append, GetOpenDocumentByName=lambda _: None)
+    assert not sw_connect.close_work_window(sw, model, set(), verified=True)
+    assert not closed
+    model.GetEditTarget = model
+    assert sw_connect.close_work_window(sw, model, set(), verified=True)
+    assert closed == [path.name]
+
+
 def test_open_document_reuses_existing_model(tmp_path):
     """@brief 装配体已加载组件时不重复调用 OpenDoc6。"""
     source = tmp_path / "part.sldprt"

@@ -41,6 +41,7 @@ AI 负责理解意图、查证 API、规划步骤；Execution Core 保证执行�
 |---|---|---|
 | [M6×1 真实螺纹孔](subskills/solidworks-threaded-holes/README.md) | Metric Tap Thread，重建后回读 | `verified` |
 | [CNC 多圆角/倒角安装座](subskills/solidworks-fillet-chamfer-cnc/README.md) | 语义选边、可变半径、face/full-round/setback | `stable` |
+| [FabPack 生产包](subskills/fabpack/README.md) | 按总装核对用量，整理 CNC、下料和 3D 打印文件，复切拓竹 3MF | `pilot` |
 | [标准渐开线直齿轮](references/gears.md) | 模数/齿数/压力角驱动实体 | `pilot` |
 
 ---
@@ -186,7 +187,7 @@ Artifacts + Evidence
 ```
 
 - **Root Skill** = 通用能力、规则与执行基础设施（连接、建模、审查、MCP）。
-- **Subskills** = 专项领域工作流（工程图、螺纹孔、CNC 圆角、VibeCAD、AutoCAD），由 Root Skill 按需调用，不需要用户手动启动。
+- **Subskills** = 专项领域工作流（工程图、螺纹孔、CNC 圆角、VibeCAD、AutoCAD、FabPack 生产包），由 Root Skill 按需调用。
 - **Execution Core** = 内部可靠执行层：统一状态、结果验证、失败恢复决策与执行追踪。它是内部实现，**不是独立服务、不需要用户启动**。
 - **Capability Gap** = 找不到能力时结构化返回 `CAPABILITY_GAP`，交还 Agent 查证，而不是「做不了」：
 

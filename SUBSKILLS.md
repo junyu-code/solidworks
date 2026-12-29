@@ -13,6 +13,7 @@
 | `solidworks-threaded-holes` | stable | M3-M12 螺纹孔、攻丝底孔、孔口倒角、螺纹属性和 STEP 输出 | `subskills/solidworks-threaded-holes/SKILL.md` |
 | `solidworks-engineering-drawing` | pilot | GB/T 第一角零件图/装配图、尺寸链、孔表、BOM、PDF/BMP 证据和制造交付审视 | `subskills/solidworks-engineering-drawing/SKILL.md` |
 | `autocad-automation` | stable | AutoCAD DWG/DXF 二维绘图、线稿矢量化、图层/文字/标注处理、导出和图纸自检 | `subskills/autocad-automation/SKILL.md` |
+| `fabpack` | pilot | 盘点装配、导出 STEP、按工艺组包、复切 3MF 和核对制造数量 | [FabPack](subskills/fabpack/SKILL.md) |
 
 ## 推荐路由
 
@@ -27,6 +28,10 @@
 ```
 
 ## 什么时候用哪个
+
+### fabpack
+
+用户要求从总装生成生产文件、同步某个零件的制造文件，或核对 CNC、下料、打印目录和核对表时，使用 [FabPack](subskills/fabpack/SKILL.md)。需要出图时组合工程图和 AutoCAD 子技能。详见[脚本与示例](subskills/fabpack/references/tools.md)。
 
 ### solidworks-vibecad
 

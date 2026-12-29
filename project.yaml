@@ -36,3 +36,7 @@ subskills:
     status: stable
     path: subskills/autocad-automation
     summary: AutoCAD DWG/DXF 二维绘图、线稿矢量化、图层/文字/标注处理、导出和图纸自检。
+  - name: fabpack
+    status: pilot
+    path: subskills/fabpack
+    summary: 从总装盘点制造数量，按工艺整理生产包和核对表，复切拓竹 3MF。

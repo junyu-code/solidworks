@@ -399,6 +399,17 @@
       "allowed_modes": ["interactive", "reviewed"]
     },
     {
+      "id": "fabrication_package",
+      "label": "FabPack 生产文件整理与复核",
+      "level": "pilot",
+      "skills": ["solidworks-automation", "fabpack"],
+      "backends": ["local-python", "solidworks-com", "local-filesystem"],
+      "verified_versions": [],
+      "dependencies": ["Python 3.10+", "原生盘点及 STEP 导出需要 SolidWorks 和 pywin32", "3MF 复切需要 Bambu Studio"],
+      "limitations": ["按工艺计划组包。工程图和核对表由相应工具处理", "拓竹复切限单件单盘。工程图、几何、实际走线及采购状态需复核"],
+      "allowed_modes": ["interactive", "reviewed"]
+    },
+    {
       "id": "headless_open_format_writing",
       "label": "无 CAD 开放格式写入",
       "level": "pilot",
